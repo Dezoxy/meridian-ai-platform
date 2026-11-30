@@ -11,7 +11,7 @@ dependencies = [
     # spike measured (spikes/s037-agent-framework-host); it brings msgspec and
     # python-dotenv and no provider SDK. The Agent Runtime's second host and
     # the claim-brief workload import it.
-    "agent-framework-core==1.19.0",
+    "agent-framework-core==1.26.0",
     "azure-identity==1.26.0",
     # Reads the dates of the service's own certificate (common/certlife.py) and
     # makes the test certificates (tests/meridian/tlssupport.py); already
