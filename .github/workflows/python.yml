@@ -80,7 +80,7 @@ jobs:
       # full version. Renovate's actions group bumps it. Its cache (on for this
       # runner by default, keyed on the hash of uv.lock and pyproject.toml) keeps
       # the installed environment between runs.
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       # --locked fails when uv.lock is out of date with pyproject.toml.
       - name: Install the locked environment
         run: uv sync --locked
@@ -89,7 +89,7 @@ jobs:
       # `make helm-lint` lints the chart. The version is the one
       # infra/kind/README.md documents (tests/meridian/test_helm_chart.py
       # compares them); the tests job installs the same one for the chart tests.
-      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: v4.3.0
       - name: Lint the Helm chart
@@ -168,12 +168,12 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install the locked environment
         run: uv sync --locked
       # The chart tests render the chart and fail without helm (never skip). The
       # version is the one infra/kind/README.md documents.
-      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: v4.3.0
       # The variable validations of the three Terraform modules run `terraform
@@ -263,7 +263,7 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install the locked environment
         run: uv sync --locked
       # The two tests that write the reports, alone and in one process, as `make
@@ -310,7 +310,7 @@ jobs:
           STATIC: ${{ needs.static.result }}
           TESTS: ${{ needs.tests.result }}
           EVALUATION: ${{ needs.evaluation.result }}
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install the locked environment
         run: uv sync --locked
       - name: Download the shards' coverage data and reports
