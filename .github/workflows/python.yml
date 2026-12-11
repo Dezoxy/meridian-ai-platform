@@ -67,7 +67,7 @@ env:
   # development machine runs, and tests/meridian/test_ci_config.py checks the
   # first. Renovate's reader takes the comment's line.
   # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v(?<version>.+)$
-  TERRAFORM_VERSION: "1.16.5"
+  TERRAFORM_VERSION: "1.17.3"
 
 jobs:
   static:
