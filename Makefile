@@ -43,7 +43,7 @@ PYTEST_DB_PORT      ?= 55432
 # container, which a test compares; := so a command line does not override it. A
 # run that overlaps another needs its own name and port too, outside Linux's
 # ephemeral range (32768 to 60999).
-PYTEST_REDIS_IMAGE     := redis:8.10.2-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0
+PYTEST_REDIS_IMAGE     := redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
 PYTEST_REDIS_CONTAINER ?= meridian-pytest-redis
 PYTEST_REDIS_PORT      ?= 26379
 # Extra pytest arguments for `make pytest` and `make pytest-db`, e.g. one test
