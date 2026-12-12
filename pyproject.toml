@@ -12,38 +12,38 @@ dependencies = [
     # python-dotenv and no provider SDK. The Agent Runtime's second host and
     # the claim-brief workload import it.
     "agent-framework-core==1.19.0",
-    "azure-identity==1.26.0",
+    "azure-identity==1.27.1",
     # Reads the dates of the service's own certificate (common/certlife.py) and
     # makes the test certificates (tests/meridian/tlssupport.py); already
     # locked, through azure-identity and msal, so pinned directly here.
     "cryptography==50.0.2",
-    "fastapi==0.142.2",
-    "httpx==0.28.1",
-    "httpx2==2.13.1",
+    "fastapi==0.165.1",
+    "httpx==0.29.0",
+    "httpx2==2.18.0",
     "jinja2==3.1.6",
     "jsonschema==4.26.0",
-    "langgraph==1.2.12",
-    "langgraph-checkpoint-postgres==3.1.2",
+    "langgraph==1.2.25",
+    "langgraph-checkpoint-postgres==3.2.1",
     "mcp==2.3.0",
-    "openai==3.24.0",
-    "opentelemetry-api==1.45.0",
-    "opentelemetry-exporter-otlp-proto-http==1.45.0",
-    "opentelemetry-instrumentation-fastapi==0.66b0",
-    "opentelemetry-sdk==1.45.0",
-    "psycopg[binary]==3.3.6",
-    "pydantic==2.13.5",
+    "openai==3.65.0",
+    "opentelemetry-api==1.46.1",
+    "opentelemetry-exporter-otlp-proto-http==1.46.1",
+    "opentelemetry-instrumentation-fastapi==0.66b3",
+    "opentelemetry-sdk==1.46.1",
+    "psycopg[binary]==3.3.9",
+    "pydantic==2.14.4",
     # Checks a user's bearer token (S021, common/signin.py): RS256 only, the
     # algorithms list fixed in code. Already locked, through mcp and msal, so
     # pinned directly at the version the lock holds; the crypto extra is the
     # RSA support, on the locked cryptography.
     "pyjwt[crypto]==2.15.1",
-    "python-multipart==0.0.32",
-    "pyyaml==6.0.3",
+    "python-multipart==0.0.34",
+    "pyyaml==6.0.4",
     # The gateway's shared rate windows (S066, T-45): synchronous client only, no
     # hiredis extra. Imported only under meridian.platform.gateway.
-    "redis==8.1.0",
-    "typer==0.27.2",
-    "uvicorn==0.54.0",
+    "redis==8.2.0",
+    "typer==0.29.3",
+    "uvicorn==0.55.0",
 ]
 
 [project.scripts]
@@ -62,15 +62,15 @@ claims-triage = "meridian.workloads.claims_triage.evaluation_http:EVALUATION"
 claim-brief = "meridian.workloads.claim_brief.evaluation:EVALUATION"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13"]
+requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "ruff==0.16.10",
-    "pytest==9.1.1",
+    "ruff==0.17.6",
+    "pytest==9.2.0",
     "pytest-xdist==3.8.0",
-    "import-linter==2.15",
+    "import-linter==2.17",
     "pytest-timeout==2.4.0",
     "pytest-cov==7.1.0",
 ]
