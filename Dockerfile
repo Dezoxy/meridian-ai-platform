@@ -10,9 +10,9 @@
 #   python:3.13-slim  = 3.13.15-slim-trixie
 #   uv 0.12.21        = the newest 0.12 release (pyproject asks uv_build 0.12)
 
-FROM ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.13-slim@sha256:3dd7cc108ec1493442514f5c2a871af6af0ec31d768ff6e378a93340c3b3db5f AS build
+FROM python:3.13-slim@sha256:cf20bb3fefbf62d66eeab943c46dedc1f9258a34420d874a52e6316667b50d2d AS build
 COPY --from=uv /uv /usr/local/bin/uv
 # The system Python of this base image is the only interpreter: uv downloads
 # none. Bytecode is compiled here, so the final image never needs to write it.
@@ -28,7 +28,7 @@ COPY src ./src
 # Non-editable: the package is installed into site-packages, not linked to /src.
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.13-slim@sha256:3dd7cc108ec1493442514f5c2a871af6af0ec31d768ff6e378a93340c3b3db5f AS runtime
+FROM python:3.13-slim@sha256:cf20bb3fefbf62d66eeab943c46dedc1f9258a34420d874a52e6316667b50d2d AS runtime
 RUN groupadd --gid 10001 meridian \
     && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin meridian
 # Same base image and same path as the build stage: the venv's interpreter
