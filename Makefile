@@ -33,7 +33,7 @@ SECRET_SCAN_BASE ?= origin/main
 # runs, and one pgvector patch ahead of it (0.8.6 there, read on 2026-10-04)
 # until that image's next release. A run that overlaps another needs its own
 # name and port.
-PYTEST_DB_IMAGE     := pgvector/pgvector:0.8.7-pg17-trixie@sha256:7a7e9f22015b67edb4bef5c59daeebcd7e74bfa570df6ce60ae01237c8648a84
+PYTEST_DB_IMAGE     := pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
 PYTEST_DB_CONTAINER ?= meridian-pytest-db
 PYTEST_DB_PORT      ?= 55432
 # The throwaway Redis beside it, for the gateway's shared rate windows (S066):
