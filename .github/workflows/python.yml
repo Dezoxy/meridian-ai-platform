@@ -140,7 +140,7 @@ jobs:
         # PostgreSQL 17.11 with pgvector 0.8.7 on Debian trixie (the knowledge
         # store, S012): the same PostgreSQL and OS release as the
         # CloudNativePG image kind runs, and one pgvector patch ahead of it.
-        image: pgvector/pgvector:0.8.7-pg17-trixie@sha256:7a7e9f22015b67edb4bef5c59daeebcd7e74bfa570df6ce60ae01237c8648a84
+        image: pgvector/pgvector:1.0.0-pg17-trixie@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
         ports:
@@ -240,7 +240,7 @@ jobs:
       MERIDIAN_TEST_REDIS_URL: redis://127.0.0.1:6379/0
     services:
       postgres:
-        image: pgvector/pgvector:0.8.7-pg17-trixie@sha256:7a7e9f22015b67edb4bef5c59daeebcd7e74bfa570df6ce60ae01237c8648a84
+        image: pgvector/pgvector:1.0.0-pg17-trixie@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
         ports:
