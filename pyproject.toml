@@ -16,7 +16,7 @@ dependencies = [
     # Reads the dates of the service's own certificate (common/certlife.py) and
     # makes the test certificates (tests/meridian/tlssupport.py); already
     # locked, through azure-identity and msal, so pinned directly here.
-    "cryptography==50.0.2",
+    "cryptography==51.0.1",
     "fastapi==0.142.2",
     "httpx==0.28.1",
     "httpx2==2.13.1",
